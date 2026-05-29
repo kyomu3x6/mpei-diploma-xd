@@ -1,0 +1,517 @@
+## User-facing texts (EN).
+##
+## Keys mirror `locale/ru/texts.yaml`.
+
+commands:
+  start:
+    private_greeting_caption: |
+      Hi! I'm Taskana — an AI assistant for team management.
+      I’ll help you set up processes inside your team, create and track tasks for specific people, and collect statistics.
+
+      • Have a task? Write it or send a voice message describing what task you want to assign and to whom. I’ll clarify the details and record it. ✍️
+      • Forgot who is doing what? I’ll remind you! 🧠
+      • Need to get ready for a morning stand‑up? I send daily updates. ☀️
+      • Worried someone will miss a task deadline? I’ll remind them a day before in the group chat. ⏰
+      • Curious how your team’s productivity looks in numbers? Don’t worry, weekly reports will be ready on time. 📊
+    private_greeting_fallback: |
+      Hi! I'm Taskana — an AI assistant for team management.
+      I’ll help you set up processes inside your team, create and track tasks for specific people, and collect statistics.
+
+      • Have a task? Write it or send a voice message describing what task you want to assign and to whom. I’ll clarify the details and record it. ✍️
+      • Forgot who is doing what? I’ll remind you! 🧠
+      • Need to get ready for a morning stand‑up? I send daily updates. ☀️
+      • Worried someone will miss a task deadline? I’ll remind them a day before in the group chat. ⏰
+      • Curious how your team’s productivity looks in numbers? Don’t worry, weekly reports will be ready on time. 📊
+    registration_deeplink_welcome: "Hi! Great to see you here. I’ll send your tasks in this chat."
+
+  help:
+    group_help_text: |
+      Hi!
+      Text me at @bott\_help — I’ll help you with your questions and share new ideas!
+
+
+      Commands:
+      /help - support
+      /registry - register to receive direct messages
+      /tasks - view your tasks
+      /mytasks - view tasks you assigned
+
+
+      Start me via [this link]({deep_link}) so I can help you in private chat.
+    private_help_text: |
+      ❓ <b>Help</b>
+
+      Hi! Text me at @bott_help — I’ll help you with your questions and share new ideas!
+
+  examples:
+    scenario_1_title: "💡 Need to give an instruction?"
+    scenario_1_body: |
+      Write in the chat or record a voice message mentioning the bot: @Taskana — “Create a landing page by Friday” 🗣️📝
+
+      I’ll clarify the details:
+      “Okay, I’ve created the task: “Create a landing page”. Who is responsible for it? 👤
+      Do we confirm the deadline — Friday at 18:00? ⏰
+      What priority should we set: high, medium, or low? 📕📒📗”
+
+      Send clarifications in reply ✍️
+    scenario_2_title: "💡 Need to remember what active tasks you have?"
+    scenario_2_body: |
+      Write in the chat or record a voice message mentioning the bot: @Taskana — “remind me the list of active tasks until Friday” 📋
+
+      I’ll show a list:
+      “Okay, here is the list of active tasks and owners with deadline Thursday 21.10 at 18:00 ⏰
+      — @maria — launch the “Feedback” button (19.10, 15:00) 📕
+      — @maria @ivan @alex — sync for the launch (20.10, 17:00) 📕”
+
+      If you need to narrow the list — just write back 🔎
+    scenario_3_title: "💡 Not sure what everyone is working on today?"
+    scenario_3_body: |
+      I’ll automatically send a message every morning and remind assignees about today’s tasks ☀️📅
+
+      “Good morning, team!
+      Today we have 3 active tasks:
+      — @ivan — landing page (deadline today at 18:00, priority “high”) ⏰📕
+      — @maria — design (deadline tomorrow at 13:30, priority “medium”) 📆📒
+      — @alex — research (deadline Friday at 17:30, priority “low”) 📆📗
+      If something changed — ping me, I’ll update the calendar 🔄”
+    scenario_4_title: "💡 Worried someone will forget the deadline?"
+    scenario_4_body: |
+      One day before the deadline I’ll remind everyone in the group chat ⏰📣
+
+      “Team, tomorrow is the final deadline for the task “launch the landing page” (priority — “high”). @ivan, how’s the progress? 👀”
+    scenario_5_title: "💡 Wondering how your team performed this week?"
+    scenario_5_body: |
+      I’ll send weekly summaries on Friday at 22:00 🕙
+
+      “Weekly results 📈:
+      Total tasks completed: 12 ✅
+      Of them:
+      — High priority: 9 📕
+      — Medium priority: 2 📒
+      — Low priority: 1 📗
+
+      Overdue tasks: 3 ⚠️
+      Of them:
+      — High priority: 0 📕
+      — Medium priority: 1 📒
+      — Low priority: 2 📗
+
+      Most active: @ivan (closed 6 tasks) 🏆 Great dynamics, team!”
+    scenario_6_title: "💡 Screenshot of a spec, or a PDF/DOCX brief?"
+    scenario_6_body: |
+      Just send me the image or the document — I'll pull out the task formulation 📎
+
+      Supported:
+      • Photo with a caption (I use the caption)
+      • Photo without a caption (I OCR-read it with vision)
+      • PDF / DOCX / TXT — I extract the text and route it like any other message
+
+      Useful when forwarding the attachment is faster than retyping everything.
+
+
+onboarding:
+  group_bot_added_greeting: |
+    Hi everyone! Nice to meet you!
+    Start me via [this link]({deep_link}) so I can help you in private chat.
+    You can also mention me here.
+    Example: “@Taskana create a landing page by Friday.”
+  group_bot_added_ask_admin: "Could you please grant me admin rights? 😏"
+  group_registry_start: |
+    Start me via [this link]({deep_link}) so I can help you in private chat.
+  admin_rights_granted_on_add: |
+    Thanks! Appreciate your trust! 🙏
+    Wondering what I can do for you? 🥰😏
+  admin_rights_granted_after_request: |
+    Awesome, I got admin rights! Thank you! 🎉
+    Curious what I can do for you? 🥰😏
+  reminder_stage0: "Hey, add me to the chat — it’ll take 10 seconds! 🚀"
+  reminder_stage1: "Got it, you’re busy. But I can help with that — just add me to the chat ✅"
+  reminder_stage2: "I’m still ready to help. Shall we start? 🤝"
+  reminder_monthly: "If you need order — I’m right here 😌"
+
+
+tasks:
+  no_username_error: "You don't have a Telegram username, so I can't show tasks assigned to you."
+  list_assignee_header: "Here are your tasks, {mention}:"
+  list_assignee_header_private: "Your tasks:"
+  list_assignee_header_chat: "Your tasks:"
+  list_assignee_header_all_chats: "🌐 All your tasks:"
+  list_manager_header: "Tasks assigned by {mention}:"
+  list_manager_header_private: "Tasks you assigned:"
+  list_manager_header_chat: "Tasks you assigned:"
+  list_manager_header_all_chats: "🌐 All tasks you assigned:"
+  list_other_user_header: "Tasks of user @{username}:"
+  list_filters_legend: "Filters: ⚪ — current, 🔴 — overdue, 🟢 — completed, 🟡 — nearest deadline"
+  status_done_waiting: "⏳ Waiting for author's confirmation of completion"
+  status_deadline_waiting: "🔄 Waiting for decision on deadline change"
+  status_cancel_waiting: "⛔ Waiting for decision on cancellation"
+  list_header_generic: "Here are your tasks:"
+  task_details_prefix: "Task:"
+  task_details_group: "Group: {group_name}"
+  group_label: "group"
+  task_details_task: "Task: {task}"
+  task_details_to: "Assignee: {to_}"
+  task_details_from: "From: {from_}"
+  task_details_deadline: "Deadline: {date}"
+  task_details_priority: "Priority: {priority}"
+  task_confirm_close_title: "Do you want to complete the task?"
+  task_view_completed_title: "📋 Completed task"
+  task_closed_success: "✅ Task <b>{task}</b> has been completed!{delay_line}"
+  task_closed_delay_line: "Completed {delay} after the deadline."
+  task_ignored_success: "🚫 Task <b>{task}</b> has been cancelled!"
+  task_change_request: "✏️ Describe the changes for task <b>{task}</b>"
+  
+  # Messages for tasks assigned to oneself
+  self_task_title: "Task to myself:"
+  self_task_done_success: "✅ Task <b>{task}</b> completed!{delay_line}"
+  self_task_cancelled_success: "🚫 Task <b>{task}</b> cancelled!"
+  chat_select_header: "💬 Select a chat to view tasks:"
+  chat_select_empty: "You have no groups"
+  back_to_chats: "◀️ Back to chats"
+  self_tasks_option: "To myself 📌"
+  task_cancelled_plain: "Task cancelled"
+  task_high_priority_closed_notify: "{user_mention} closed the task \"{task_text}\"{status_suffix} with high priority{group_part}"
+  task_closed_notify: "{user_mention} closed the task \"{task_text}\"{status_suffix}{group_part}"
+  task_closed_ontime_suffix: " (closed before the deadline)"
+  task_closed_late_suffix: " (closed late by {delay})"
+  task_high_priority_done_by_author_notify: "Great work! {user_mention} accepted the task \"{task_text}\"{status_suffix} with high priority{group_part}"
+  task_done_by_author_notify: "✅ {user_mention} accepted the task \"{task_text}\"{status_suffix}{group_part}"
+  task_high_priority_cancelled_by_author_notify: "🚫 {user_mention} cancelled the task \"{task_text}\" with high priority{group_part}"
+  task_cancelled_by_author_notify: "🚫 {user_mention} cancelled the task \"{task_text}\"{group_part}"
+  new_task_assigned_dm: |
+    🔔 You have a new task assigned:
+    Task: {action}
+    Chat: {chat_name}
+  new_task_created_summary: |
+    ✅ Task has been saved
+    Task: {action}
+    Assignee: {assignee}{priority_line}{deadline_line}
+  new_task_clarified_summary: |
+    ✅ Task has been saved:
+    Task: {action}
+    Assignee: {assignee}{priority_line}{deadline_line}
+
+
+llm_router:
+  high_priority_assignee_dm: "{assignee_raw}, you have been assigned a high-priority task. Task: {action}"
+  new_task_assignee_dm: |
+    🔔 You have a new task assigned:
+    Task: {action}
+    Chat: {chat_name}
+  clarify_fallback_question: "I need to clarify: {fallback_question}"
+  change_confirm_prompt: |
+    Change the task?
+    {action}
+    Assignee: {assignee}{priority_line}{deadline_line}
+  change_confirm_button: "✅ Confirm"
+  change_cancel_button: "❌ Cancel"
+  change_confirmed: "✅ Change confirmed"
+  change_cancelled: "❌ Change cancelled"
+  change_success_group_message: |
+    ✅ Done! The task has been updated.
+    Task: {action}
+    Assignee: {assignee}{priority_line}{deadline_line}
+  create_active_success_group_message: |
+    ✅ Done! The task has been created.
+    Task: {action}
+    Assignee: {assignee}{priority_line}{deadline_line}
+  clarify_to_active_success_group_message: |
+    ✅ The task has been created.
+    Task: {action}
+    Assignee: {assignee}{priority_line}{deadline_line}
+  inline_confirm_prompt: "Confirm this task?"
+  inline_reaction_in_progress: "✅ Confirming"
+  inline_reaction_confirmed: "✅ Confirmed"
+  inline_change_prompt: "✏️ Tell me what you want to change"
+  inline_delete_confirm: "🚫 Task cancelled"
+  private_no_groups_warning: "To create a task, please add me to a group chat first"
+  private_route_success_group_message: "The task was sent to the group <b>{tg_group_name}</b>"
+  private_route_select_group_prompt: "Choose a chat for the task:"
+  private_route_self_option: "to myself"
+  private_route_success_self_message: "The task was assigned to you"
+  thinking_task_creation: "Thinking about the task…"
+  thinking_task_clarification: "Thinking about the clarification…"
+  thinking_task_changing: "Thinking about the change…"
+  trash_message_apology: "Sorry for interrupting — it seems there was no task here"
+  suggested_deadline_message: "Suggested deadline: {deadline}. {reasoning}"
+  suggested_deadline_default_reason: "Default deadline."
+  suggested_deadline_accept: "✅ Accept"
+  suggested_deadline_decline: "❌ Decline"
+  suggested_deadline_accepted: "✅ Deadline accepted"
+  suggested_deadline_declined: "Deadline declined"
+
+jira_sync:
+  inbound_task_assignee_dm: |
+    🔔 You have a new task from Jira:
+    Task: {action}
+    Deadline: {deadline}
+    From: {from_}
+    Chat: {chat_name}
+
+
+reports:
+  daily_intro: "🌅 Daily report on active tasks"
+  weekly_intro: "Weekly results 📈"
+  no_data: "No data for a report yet."
+  daily_no_active_tasks: "There are no active tasks for today."
+  weekly_closed_header: "✅ Completed tasks: {n}"
+  weekly_closed_none: "   No completed tasks"
+  weekly_overdue_header: "⏰ Overdue tasks: {n}"
+  weekly_overdue_none: "   Great, there are no overdue tasks!"
+
+
+reminders:
+  maintenance_quick_message: "🔧 Quick maintenance in progress. We'll be back in 30 minutes!"
+  maintenance_quick_enabled: |
+    ⚡ <b>Quick Maintenance Enabled</b>
+
+    Duration: 30 minutes
+    Message: Quick maintenance in progress
+
+    The bot will automatically become available after 30 minutes.
+  deadline_day_before: "{assignee}, tomorrow is the deadline for your task \"{task}\"{priority_part}. Is everything on track? If there are issues — please contact {pm_text}"
+  deadline_hour_before: "{assignee}, there is 1 hour left until the deadline for your task \"{task}\"{priority_part}. If you need help — please contact {pm_text}"
+  deadline_day_before_dm: "{assignee}, tomorrow is the deadline for your task \"{task}\"{priority_part} (group: {group_name}). Is everything on track? If there are issues — please contact {pm_text}"
+  deadline_hour_before_dm: "{assignee}, there is 1 hour left until the deadline for your task \"{task}\"{priority_part} (group: {group_name}). If you need help — please contact {pm_text}"
+
+
+admin:
+  panel_header: "👨‍💼 <b>Admin Panel</b>\n\nAvailable actions:"
+  stats_header: |
+    📊 <b>Bot Statistics</b>
+
+    👥 Total users: 0
+    📈 Active today: 0
+    💬 Messages today: 0
+    🚀 Bot uptime: 0 hours
+
+    📅 <b>Last 7 days:</b>
+    • New users: 0
+    • Total messages: 0
+    • Active users: 0
+  broadcast_intro: |
+    📢 <b>Broadcast Message</b>
+
+    Send me the message you want to broadcast to all users.
+    You can use MarkdownV2 formatting.
+
+    Send /cancel to cancel.
+  broadcast_preview_prefix: "📋 Preview:"
+  broadcast_started: "🚀 Broadcast started. I’ll send a report when it’s finished."
+  broadcast_finished_report: |
+    ✅ Broadcast finished.
+
+    Total chats: {total_chats}
+    Message: ok={success_main}, errors={fail_main}
+  dmbroadcast_intro: |
+    📢 <b>DM Broadcast</b>
+
+    Send the text you want to broadcast to private chats (MarkdownV2).
+
+    Send /cancel to cancel.
+  dmbroadcast_started: "🚀 DM broadcast started. I’ll send a report when it’s finished."
+  dmbroadcast_finished_report: |
+    ✅ DM broadcast finished.
+
+    Total recipients: {total_recipients}
+    Successful: {success}, errors: {fail}
+  users_list_stub: |
+    👥 <b>User List</b>
+
+    Total users: 0
+
+    Use /user_info <user_id> to get detailed information about a user.
+  user_info_request_id: "❌ Please provide user ID:\n/user_info <user_id>"
+  user_info_details: |
+    👤 <b>User Information</b>
+
+    ID: <code>{user_id}</code>
+    Status: Active
+    Registration: Today
+    Messages: 0
+  user_id_invalid: "❌ Invalid user ID format"
+  ban_request_id: "❌ Please provide user ID:\n/ban <user_id> [reason]"
+  ban_success: "🚫 User {user_id} has been banned.\nReason: {reason}"
+  unban_request_id: "❌ Please provide user ID:\n/unban <user_id>"
+  unban_success: "✅ User {user_id} has been unbanned."
+  metric_in_development: "Metric is in development"
+  metric_execution_error: "Metric execution error"
+  broadcast_confirm_question: "Send this message to all users?"
+
+
+maintenance:
+  menu_header: "🔧 <b>Maintenance Mode Control</b>"
+  menu_status_line: "Status: {status_text}"
+  enable_prompt_message: |
+    📝 <b>Set Maintenance Message</b>
+
+    Enter the message users will see during maintenance:
+  duration_prompt: |
+    ⏱ <b>Set Maintenance Duration</b>
+
+    How long will the maintenance last?
+  enabled_summary: |
+    ✅ <b>Maintenance Mode Enabled</b>
+
+    Message: {message}
+    Duration: {duration_text}
+
+    Users will now see the maintenance message.
+  disabled_summary: |
+    ✅ <b>Maintenance Mode Disabled</b>
+
+    Bot is now available to all users.
+  quick_enabled_summary: |
+    ⚡ <b>Quick Maintenance Enabled</b>
+
+    Duration: 30 minutes
+    Message: Quick maintenance in progress
+
+    The bot will automatically become available after 30 minutes.
+  notify_placeholder: |
+    📢 Notification feature coming soon!
+    This would send a message to all active users.
+  update_message_prompt: |
+    📝 <b>Update Maintenance Message</b>
+
+    Enter the new message users will see:
+  status_not_active: "ℹ️ Maintenance mode is not active."
+  status_header: "🔧 <b>Maintenance Mode Status</b>"
+  status_config_block_header: "📌 <b>Config-based maintenance:</b>"
+  status_dynamic_block_header: "📌 <b>Dynamic maintenance:</b>"
+  status_time_remaining: "Time remaining: {h}h {m}m"
+  status_time_passed: "⚠️ Scheduled end time has passed"
+
+
+errors:
+  not_found_generic: "❌ Sorry, something went wrong. Please try again later."
+  telegram_api_error: "❌ A Telegram error occurred. Please try again."
+  unexpected_error_generic: "❌ An unexpected error occurred. The administrators have been notified."
+  unexpected_error_alert: "❌ An error occurred"
+  validation_parse_failed: "Failed to parse the message, please try to rephrase."
+  clarification_process_failed: "Failed to process the clarification, please try again."
+  clarification_save_failed: "Error saving the clarified task, please try again later."
+
+
+voice:
+  processing: "Processing your voice message…"
+  too_long: "The message is too long, please make it shorter."
+  empty_after_clean: "The message is empty, please try again. To record a voice task you also need to mention a user."
+
+
+help:
+  author_contact: "Hi! Text me at @bott_help — I’ll help you with your questions and share new ideas!"
+
+
+callbacks:
+  not_for_you: "This button is not for you"
+  task_not_found: "Task not found"
+  task_already_done: "This task has already been completed!"
+  not_task_assignee: "You are not the assignee of this task"
+  not_task_owner: "This is not your task"
+  no_username_cannot_show_tasks: "You don’t have a Telegram username, so I can’t show tasks assigned to you."
+  invalid_data: "Invalid data"
+  invalid_task: "Invalid task"
+  no_user: "No such user"
+  no_active_clarification: "There is no active clarification"
+  no_text_for_new_task: "No text for a new task"
+  cant_update_status: "Failed to update status"
+  queue_problem_generic: "Queue problem, check logs ..."
+  queue_not_initialized: "Queue is not initialized"
+  clarification_none_pending: "There is no task awaiting clarification"
+  clarification_no_text: "No text for clarification"
+  clarification_first_prev: "Please clarify the previous task first"
+  clarification_to_new_message_ok: "Got it. Processing as a new task"
+  close_not_your_task: "This is not your task!"
+  close_no_username: "You don’t have a username, you can’t close the task"
+  close_done_ok: "Done!"
+  close_back_to_list_header: "Here are your tasks:"
+  unknown_callback_alert: "⚠️ This button is not implemented yet"
+  close_prompt_no_pending: "There is no task awaiting clarification"
+  add_to_team_chat_guide: |
+    👥 <b>How to connect me to a chat</b>
+
+    1) Click “<b>Add to team chat</b>” → choose the desired chat.
+    2) Grant permissions: read messages and send messages.
+    3) Done! Now you can create tasks right from the conversation.
+
+
+example_fsm:
+  register_intro: "👋 Let's start the registration!\n\nWhat's your name?"
+  register_ask_name: "What's your name?"
+  name_too_short: "❌ Name is too short. Please enter at least 2 characters:"
+  name_too_long: "❌ Name is too long. Please enter up to 50 characters:"
+  ask_age: "How old are you? (Enter a number)"
+  age_too_young: "❌ You must be at least 13 years old to register."
+  age_invalid: "❌ Please enter a valid age."
+  age_too_big: "❌ Please enter a valid number for your age:"
+  registration_completed: "✅ <b>Registration completed!</b>\n\nWelcome, {name}! 🎉"
+  registration_features_hint: "You can now use all bot features."
+  registration_cancelled: "❌ Registration cancelled."
+  registration_start_over: "You can start over with /register"
+  any_state_cancelled: "❌ Process cancelled."
+
+
+registration_reminder:
+  base_text: "Hi! Just a reminder that registration only takes one click. Do it now to start receiving direct notifications."
+  link_label: "link"
+
+
+llm_consumer:
+  clarification_default_question: "Please clarify."
+
+
+executor_flow:
+  submit_comment_prompt: "💬 Add a comment for submitting the task \"{task}\" or send without comment"
+  reschedule_deadline_prompt: "📅 Choose how much to reschedule the deadline for the task \"{task}\""
+  reschedule_comment_prompt: "💬 Add a comment for the deadline reschedule request for the task \"{task}\" to {deadline} or send without comment"
+  cancel_comment_prompt: "💬 Add a comment for the task cancellation request \"{task}\" or send without comment"
+  request_sent: "✅ Request sent to the task author"
+  task_not_active: "⚠️ The task is no longer active"
+  author_submit_notification: "🔔 Executor {executor} completed the task:\n\nTask: {task}"
+  author_submit_notification_with_comment: "🔔 Executor {executor} completed the task:\n\nTask: {task}\nComment: {comment}"
+  author_submit_notification_partial: "🔔 Executor {executor} completed the task ({completed}/{total}):\n\nTask: {task}"
+  author_submit_notification_partial_with_comment: "🔔 Executor {executor} completed the task ({completed}/{total}):\n\nTask: {task}\nComment: {comment}"
+  author_submit_notification_complete: "✅ All executors ({total}/{total}) completed the task:\n\nTask: {task}"
+  author_confirmed_partial: "✅ You accepted the submission ({completed}/{total})"
+  author_assignee_removed: "👤 {assignee} removed from the task, {remaining} executor(s) remaining"
+  author_reschedule_notification: "🔔 Executor {executor} requests to reschedule the deadline:\n\nTask: {task}\nNew deadline: {deadline}"
+  author_reschedule_notification_with_comment: "🔔 Executor {executor} requests to reschedule the deadline:\n\nTask: {task}\nNew deadline: {deadline}\nComment: {comment}"
+  author_cancel_notification: "🔔 Executor {executor} requests to cancel the task:\n\nTask: {task}"
+  author_cancel_notification_with_comment: "🔔 Executor {executor} requests to cancel the task:\n\nTask: {task}\nComment: {comment}"
+  executor_task_accepted: "✅ {author} accepted your task:\n\n📋 {task}"
+  executor_task_rework: "✏️ {author} requests rework for the task:\n\n📋 {task}\n\n💬 Changes: {changes}"
+  executor_task_rework_with_changes: "✏️ The author requests rework:\n\n📋 Original task: {task}\n\n📝 Changes: {changes}"
+  executor_deadline_accepted: "✅ {author} accepted the new deadline for the task:\n\n📋 {task}"
+  executor_deadline_rejected: "❌ {author} rejected the deadline change request for the task:\n\n📋 {task}"
+  executor_deadline_suggested: "📅 {author} updated the deadline for the task:\n\n📋 {task}\nNew deadline: {deadline} ({offset})"
+  executor_task_cancelled: "🚫 {author} cancelled the task:\n\n📋 {task}"
+  executor_reassigned: "👤 {author} reassigned the task to another executor:\n\n📋 {task}"
+  task_already_processed: "This task has already been processed"
+  task_status_changed: "⚠️ Task status has changed. Action not available."
+  author_confirmed: "✅ You accepted the task"
+  author_rework_prompt: "💬 Enter changes for the task \"{task}\""
+  author_rework_changes_sent: "✅ Changes sent to the executor"
+  author_accepted_deadline: "✅ You accepted the new deadline"
+  author_rejected_deadline: "❌ You rejected the deadline change"
+  author_suggest_deadline_prompt: "📅 Select an alternative deadline for the task \"{task}\""
+  author_suggested_deadline: "📅 You suggested a new deadline: {deadline} ({offset})"
+  author_change_deadline_prompt: "📅 Select a new deadline for the task \"{task}\""
+  author_changed_deadline: "📅 You changed the deadline to: {deadline} ({offset})"
+  author_change_executor_prompt: "👤 Select a new executor for the task \"{task}\""
+  author_changed_executor: "👤 You reassigned the task to {executor}"
+  author_cancelled_task: "🚫 You cancelled the task"
+  no_executors: "⚠️ No available executors in this chat"
+  new_executor_notification: "📋 You have been assigned a new task:\n\nTask: {task}\nDeadline: {deadline}"
+  custom_deadline_prompt: "✏️ Enter a new deadline\n\nYou can specify:\n• Offset: \"in 2 days\", \"+5 hours\"\n• Specific date: \"December 25\", \"12.31\"\n• Date and time: \"tomorrow at 2 PM\", \"12.25 6 PM\""
+  custom_deadline_error: "❌ {error}\n\nPlease try again or press \"Back\" to return to deadline selection"
+  custom_deadline_back: "⬅️ Back"
+
+meetings:
+  link_received: "Got the meeting link. Preparing the report."
+  link_received_error: "Got the link, but couldn't start meeting processing. Please check integration settings."
+  failed_message: "Couldn't process the meeting: {reason}"
+  files_summary_caption: "Meeting summary"
+  files_transcript_caption: "Meeting transcript"
+  items_extracted: "I successfully extracted {n} tasks from the meeting!"
+  action_item_message: "Meeting task (#{rank}):\n\n{text}"

@@ -1,0 +1,104 @@
+## Inline and (optionally) reply button texts (EN).
+##
+## Keys mirror `locale/ru/inline_buttons.yaml`.
+
+start:
+  cta_add_to_team_chat: "➕ Add to chat and get new experience"        # get_start_cta_keyboard / get_add_to_chat_keyboard
+  cta_add_to_team_chat_help: "➕ Add to chat and get new experience"   # get_actually_add_to_chat_keyboard / get_help_keyboard
+  cta_examples: "💡 Examples"                        # "💡 Examples"
+  cta_help: "❓ Help"                                 # "❓ Help"
+
+tasks:
+  filters_current: "⚪"                              # "⚪"
+  filters_overdue: "🔴"                              # "🔴"
+  filters_done: "🟢"                                 # "🟢"
+  filters_urgent: "🟡"                               # "🟡"
+  list_empty: "No active tasks"                      # "No active tasks"
+  list_empty_done: "No completed tasks"              # "No completed tasks"
+  list_empty_overdue: "No overdue tasks"             # "No overdue tasks"
+  list_empty_urgent: "No urgent tasks"               # "No urgent tasks"
+  list_page_prev: "⬅️"                               # "⬅️"
+  list_page_next: "➡️"                               # "➡️"
+  list_page_indicator: "{page}/{total_pages}"        # "{page}/{total_pages}"
+  clarify_yes: "✅ Yes"                              # "✅ Yes" (confirm clarification)
+  clarify_no: "❌ No"                                # "❌ No" (reject / ignore clarification)
+  clarify_cancel_prev_task: "🚫 Cancel previous task creation"  # "🚫 Cancel previous task creation"
+  task_close_yes: "✅ Yes"                           # "✅ Yes" (confirm closing task)
+  task_close_back: "⬅️ Back"                        # "⬅️ Back"
+  my_task_done: "✅ Complete"                        # "✅ Complete"
+  my_task_ignored: "🚫 Cancel"                       # "🚫 Cancel"
+  my_task_change: "✏️ Edit"                          # "✏️ Edit"
+  my_task_back: "⬅️ Back"                            # "⬅️ Back" (to list of assigned tasks)
+  others_task_back: "⬅️ Back"                        # "⬅️ Back" (to list of others' tasks)
+  all_chats: "🌐 All chats"                          # "🌐 All chats" (show tasks from all chats)
+  back_to_chats: "◀️ Back to chat selection"         # "◀️ Back to chat selection" (return to chat selection)
+  chat_select_empty: "You have no groups"            # "You have no groups" (when chat list is empty)
+
+self_task:
+  # Buttons for tasks assigned to oneself
+  done: "✅ Complete"                                # "✅ Complete" (mark as done)
+  cancel: "🚫 Cancel"                                # "🚫 Cancel" (mark as ignored)
+  change: "✏️ Edit"                                  # "✏️ Edit" (change task)
+  back: "⬅️ Back"                                    # "⬅️ Back"
+
+examples:
+  add_to_team_chat: "➕ Add to chat and get new experience"            # "➕ Add to team chat" (under examples)
+  i_have_question: "🤔 I have a question"            # "🤔 I have a question"
+
+admin:
+  panel_open: "👨‍💼 Admin Panel"                    # admin panel open button
+  metrics_placeholder_1: "📊 Metric 1"               # "📊 Metric 1"
+  metrics_placeholder_2: "📊 Metric 2"               # "📊 Metric 2"
+  metrics_placeholder_3: "📊 Metric 3"               # "📊 Metric 3"
+  metrics_placeholder_4: "📊 Metric 4"               # "📊 Metric 4"
+  metrics_placeholder_5: "📊 Metric 5"               # "📊 Metric 5"
+  broadcast_confirm_yes: "✅ Send"                   # "✅ Send"
+  broadcast_confirm_no: "❌ Cancel"                  # "❌ Cancel"
+
+maintenance:
+  enable: "🔴 Enable Maintenance"                    # "🔴 Enable Maintenance"
+  disable: "🟢 Disable Maintenance"                  # "🟢 Disable Maintenance"
+  quick_30m: "⚡ Quick Maintenance (30 min)"         # "⚡ Quick Maintenance (30 min)"
+  notify_users: "📢 Notify Users"                    # "📢 Notify Users"
+  update_message: "📝 Update Message"                # "📝 Update Message"
+
+reply_main_menu:
+  # Reply keyboard labels from reply.py, if used, can be centralized here.
+  contact_share: "📱 Share Contact"                  # "📱 Share Contact"
+  back: "🔙 Back"                                    # "🔙 Back"
+  location_share: "📍 Share Location"                # "📍 Share Location"
+  yes: "✅ Yes"                                      # "✅ Yes"
+  no: "❌ No"                                        # "❌ No"
+  cancel: "❌ Cancel"                                # "❌ Cancel"
+  page_prev: "◀️ Previous"                           # "◀️ Previous"
+  page_next: "Next ▶️"                               # "Next ▶️"
+  page_indicator: "📄 {current_page}/{total_pages}"  # "📄 {current_page}/{total_pages}"
+
+
+executor_flow:
+  submit: "✅ Submit"
+  reschedule: "📅 Reschedule"
+  cancel: "🚫 Cancel"
+  back: "⬅️ Back"
+  send_without_comment: "Send without comment"
+
+
+author_response:
+  confirm: "✅ Confirm"
+  rework: "✏️ Rework"
+  accept: "✅ Accept"
+  reject: "❌ Reject"
+  suggest_deadline: "📅 Suggest deadline"
+  change_deadline: "📅 Change deadline"
+  change_executor: "👤 Change executor"
+  cancel_confirm: "🚫 Cancel task"
+
+
+deadline_picker:
+  1h: "+1 hour"
+  1d: "+1 day"
+  3d: "+3 days"
+  1w: "+1 week"
+  custom: "✏️ Enter custom"
+
+

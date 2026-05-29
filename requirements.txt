@@ -1,0 +1,12 @@
+aiogram
+python-dotenv
+sqlalchemy
+asyncpg
+redis
+greenlet
+openai
+langgraph==0.2.45
+langchain-core==0.3.83
+PyYAML
+pypdf
+python-docx

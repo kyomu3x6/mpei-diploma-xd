@@ -1,0 +1,149 @@
+=== sample chat/user pair ===
+   chat_id   |  user   
+-------------+---------
+ -1000000654 | 1001824
+(1 row)
+
+
+=== Q1 active_by_chat ===
+                                                                      QUERY PLAN                                                                       
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=117.63..117.64 rows=1 width=12) (actual time=1.866..1.869 rows=1 loops=1)
+   Buffers: shared hit=29 read=1
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=0.00..0.04 rows=1 width=8) (actual time=0.006..0.006 rows=1 loops=1)
+           Buffers: shared hit=1
+           ->  Seq Scan on tasks tasks_1  (cost=0.00..385710.90 rows=9999990 width=8) (actual time=0.005..0.005 rows=1 loops=1)
+                 Filter: (chat_id IS NOT NULL)
+                 Buffers: shared hit=1
+   InitPlan 2 (returns $1)
+     ->  Limit  (cost=0.00..0.04 rows=1 width=8) (actual time=0.006..0.006 rows=1 loops=1)
+           Buffers: shared hit=1
+           ->  Seq Scan on tasks tasks_2  (cost=0.00..385710.90 rows=9999990 width=8) (actual time=0.005..0.005 rows=1 loops=1)
+                 Filter: (chat_id IS NOT NULL)
+                 Buffers: shared hit=1
+   ->  Sort  (cost=117.56..117.56 rows=1 width=12) (actual time=1.865..1.867 rows=1 loops=1)
+         Sort Key: tasks.expiration
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=29 read=1
+         ->  Bitmap Heap Scan on tasks  (cost=115.30..117.55 rows=1 width=12) (actual time=1.817..1.819 rows=1 loops=1)
+               Recheck Cond: ((("user" = $1) OR (assignees @> '[{"user_id": 1}]'::jsonb)) AND (chat_id = $0))
+               Filter: ((status)::text = ANY ('{active,done_waiting,deadline_waiting,cancel_waiting}'::text[]))
+               Rows Removed by Filter: 1
+               Heap Blocks: exact=2
+               Buffers: shared hit=26 read=1
+               ->  BitmapAnd  (cost=115.30..115.30 rows=2 width=0) (actual time=1.784..1.786 rows=0 loops=1)
+                     Buffers: shared hit=24 read=1
+                     ->  BitmapOr  (cost=29.72..29.72 rows=1997 width=0) (actual time=0.781..0.781 rows=0 loops=1)
+                           Buffers: shared hit=13 read=1
+                           ->  Bitmap Index Scan on idx_tasks_user  (cost=0.00..10.14 rows=1001 width=0) (actual time=0.338..0.338 rows=1037 loops=1)
+                                 Index Cond: ("user" = $1)
+                                 Buffers: shared hit=4
+                           ->  Bitmap Index Scan on idx_tasks_assignees  (cost=0.00..19.57 rows=997 width=0) (actual time=0.441..0.442 rows=0 loops=1)
+                                 Index Cond: (assignees @> '[{"user_id": 1}]'::jsonb)
+                                 Buffers: shared hit=9 read=1
+                     ->  Bitmap Index Scan on idx_tasks_chat_id  (cost=0.00..85.33 rows=10000 width=0) (actual time=0.949..0.949 rows=9806 loops=1)
+                           Index Cond: (chat_id = $0)
+                           Buffers: shared hit=11
+ Planning:
+   Buffers: shared hit=114
+ Planning Time: 0.836 ms
+ Execution Time: 1.958 ms
+(41 rows)
+
+
+=== Q2 overdue_chat ===
+                                                                       QUERY PLAN                                                                       
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=3325.84..3325.97 rows=50 width=12) (actual time=126.852..126.855 rows=50 loops=1)
+   Buffers: shared hit=1684 read=1175
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=0.00..0.04 rows=1 width=8) (actual time=0.006..0.006 rows=1 loops=1)
+           Buffers: shared hit=1
+           ->  Seq Scan on tasks tasks_1  (cost=0.00..385710.90 rows=9999990 width=8) (actual time=0.006..0.006 rows=1 loops=1)
+                 Filter: (chat_id IS NOT NULL)
+                 Buffers: shared hit=1
+   ->  Sort  (cost=3325.81..3332.98 rows=2871 width=12) (actual time=126.851..126.852 rows=50 loops=1)
+         Sort Key: tasks.expiration
+         Sort Method: top-N heapsort  Memory: 27kB
+         Buffers: shared hit=1684 read=1175
+         ->  Index Scan using ix_tasks_chat_status_exp on tasks  (cost=0.56..3230.43 rows=2871 width=12) (actual time=0.361..126.590 rows=2830 loops=1)
+               Index Cond: ((chat_id = $0) AND ((status)::text = ANY ('{active,done_waiting}'::text[])) AND (expiration < now()))
+               Buffers: shared hit=1684 read=1175
+ Planning Time: 0.348 ms
+ Execution Time: 126.878 ms
+(17 rows)
+
+
+=== Q3 all_chats ===
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=373133.69..373145.67 rows=100 width=20) (actual time=1501.128..1506.390 rows=100 loops=1)
+   Buffers: shared hit=169892 read=115983
+   ->  Gather Merge  (cost=373133.69..1064520.78 rows=5774328 width=20) (actual time=1501.127..1506.381 rows=100 loops=1)
+         Workers Planned: 4
+         Workers Launched: 4
+         Buffers: shared hit=169892 read=115983
+         ->  Sort  (cost=372133.63..375742.59 rows=1443582 width=20) (actual time=1499.110..1499.113 rows=84 loops=5)
+               Sort Key: expiration
+               Sort Method: top-N heapsort  Memory: 37kB
+               Buffers: shared hit=169892 read=115983
+               Worker 0:  Sort Method: top-N heapsort  Memory: 38kB
+               Worker 1:  Sort Method: top-N heapsort  Memory: 37kB
+               Worker 2:  Sort Method: top-N heapsort  Memory: 37kB
+               Worker 3:  Sort Method: top-N heapsort  Memory: 38kB
+               ->  Parallel Seq Scan on tasks  (cost=0.00..316960.97 rows=1443582 width=20) (actual time=0.010..1433.232 rows=1159833 loops=5)
+                     Filter: ((status)::text = ANY ('{active,done_waiting}'::text[]))
+                     Rows Removed by Filter: 840167
+                     Buffers: shared hit=169740 read=115983
+ Planning Time: 0.090 ms
+ Execution Time: 1506.414 ms
+(20 rows)
+
+
+=== Q4 done_by_user ===
+                                                                QUERY PLAN                                                                 
+-------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1131.10..1131.22 rows=50 width=12) (actual time=36.420..36.423 rows=50 loops=1)
+   Buffers: shared hit=597 read=442
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=0.00..0.04 rows=1 width=8) (actual time=0.003..0.003 rows=1 loops=1)
+           Buffers: shared hit=1
+           ->  Seq Scan on tasks tasks_1  (cost=0.00..385710.90 rows=9999990 width=8) (actual time=0.003..0.003 rows=1 loops=1)
+                 Filter: (chat_id IS NOT NULL)
+                 Buffers: shared hit=1
+   ->  Sort  (cost=1131.06..1131.69 rows=253 width=12) (actual time=36.420..36.421 rows=50 loops=1)
+         Sort Key: tasks.updated_at DESC
+         Sort Method: top-N heapsort  Memory: 29kB
+         Buffers: shared hit=597 read=442
+         ->  Index Scan using idx_tasks_user on tasks  (cost=0.43..1122.65 rows=253 width=12) (actual time=0.010..36.400 rows=269 loops=1)
+               Index Cond: ("user" = $0)
+               Filter: ((status)::text = 'done'::text)
+               Rows Removed by Filter: 768
+               Buffers: shared hit=597 read=442
+ Planning:
+   Buffers: shared hit=10
+ Planning Time: 0.196 ms
+ Execution Time: 36.432 ms
+(21 rows)
+
+
+=== Q5 urgent_global ===
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=2.67..2.67 rows=1 width=20) (actual time=0.043..0.043 rows=0 loops=1)
+   Buffers: shared hit=3
+   ->  Sort  (cost=2.67..2.67 rows=1 width=20) (actual time=0.043..0.043 rows=0 loops=1)
+         Sort Key: expiration
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=3
+         ->  Index Scan using idx_tasks_priority on tasks  (cost=0.43..2.66 rows=1 width=20) (actual time=0.042..0.042 rows=0 loops=1)
+               Index Cond: ((priority)::text = 'urgent'::text)
+               Filter: ((status)::text = 'active'::text)
+               Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.063 ms
+ Execution Time: 0.047 ms
+(14 rows)
+

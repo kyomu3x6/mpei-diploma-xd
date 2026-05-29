@@ -1,0 +1,113 @@
+# Python bytecode and caches
+__pycache__/
+.pycache/
+.pycache_*/
+.tmp_pyflakes/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.pyi
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Unit test / coverage
+.coverage
+.coverage.*
+.cache/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+.tox/
+.nox/
+htmlcov/
+
+# Type checkers / linters
+.mypy_cache/
+.pyre/
+.pytype/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+env/
+pythonenv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs
+logs/
+*.log
+
+# SQLite databases (local dev)
+*.sqlite
+*.sqlite3
+
+# IDE / Editor configs
+.idea/
+.vscode/
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Tooling / project-specific
+.cursor/
+.pytest_cache/
+
+# Docker (local data)
+.docker/
+docker-data/
+docker-volume/
+# docker-compose.yml
+# Dockerfile
+
+docs/
+
+web-bundles/
+.bmad*
+.claude*
+.agentvibes*
+.mcp.json
+.prompt.txt
+
+# Analytics
+
+# Windows-specific workarounds (not needed on Linux)
+uuid_utils/
+
+# Temp debug dumps (local)
+tmp_*.json
+tmp_*.txt

@@ -1,0 +1,117 @@
+version: "2.2"
+
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-bot_db}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASS:-postgres}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    # Expose for local access from host if needed
+    ports:
+      - "${POSTGRES_HOST_PORT}:5432"
+    # Лимиты ресурсов для postgres (работают в формате 2.2 с docker compose up)
+    cpus: "0.75"
+    mem_limit: 512m        # Максимум 512 МБ для postgres
+    mem_reservation: 256m  # Резервируем минимум 256 МБ
+    # Настройки postgres для малого сервера
+    command: >
+      postgres
+      -c shared_buffers=128MB
+      -c max_connections=50
+      -c work_mem=4MB
+      -c maintenance_work_mem=64MB
+      -c effective_cache_size=256MB
+      -c autovacuum_max_workers=2
+      -c max_worker_processes=2
+    # =====================================
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    # depends_on:
+    #   - db
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SERVER_ROOT_URL: "%(protocol)s://%(domain)s:%(http_port)s/"
+      # Настройки для data source Postgres (используются в provisioning)
+      GRAFANA_DB_HOST: ${GRAFANA_DB_HOST:-localhost}
+      GRAFANA_DB_PORT: ${GRAFANA_DB_PORT:-5432}
+      GRAFANA_DB_NAME: ${DB_NAME:-taskana}
+      GRAFANA_DB_USER: ${GRAFANA_DB_USER:-postgres}
+      GRAFANA_DB_PASSWORD: ${GRAFANA_DB_PASSWORD:-1234}
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
+    # Лимиты ресурсов для Grafana
+    cpus: "0.5"
+    mem_limit: 256m
+    mem_reservation: 128m
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    extra_hosts:
+      - "api.telegram.org:149.154.167.99"
+    environment:
+      # Telegram bot
+      BOT_TOKEN: ${BOT_TOKEN}
+      ADMIN_IDS: ${ADMIN_IDS:-}
+      GROUP_ID: ${GROUP_ID:-}
+      BOT_NAME: ${BOT_NAME:-TaskanaBot}
+      LANG: ${LANG:-ru}
+      # LLM (xAI Grok — chat + vision + STT)
+      XAI_API_KEY: ${XAI_API_KEY}
+      XAI_MODEL: ${XAI_MODEL:-grok-4-fast}
+      XAI_BASE_URL: ${XAI_BASE_URL:-https://api.x.ai/v1}
+      XAI_STT_URL: ${XAI_STT_URL:-https://api.x.ai/v1/stt}
+      XAI_STT_LANGUAGE: ${XAI_STT_LANGUAGE:-ru}
+      # Database
+      DB_HOST: db
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASS: ${DB_PASS:-postgres}
+      DB_NAME: ${DB_NAME:-taskana}
+      DB_PORT: 5432
+      # Redis optional (disabled by default — bot uses in-memory FSM)
+      USE_REDIS: ${USE_REDIS:-false}
+      # REDIS_HOST: ${REDIS_HOST:-redis}
+      # REDIS_PORT: ${REDIS_PORT:-6379}
+      # REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      # REDIS_DB: ${REDIS_DB:-0}
+      # Webhook optional
+      # WEBHOOK_URL: ${WEBHOOK_URL:-}
+      # WEBHOOK_PATH: ${WEBHOOK_PATH:-/webhook}
+      # WEBHOOK_SECRET: ${WEBHOOK_SECRET:-}
+    # Лимиты ресурсов для бота (работают в формате 2.2 с docker compose up)
+    cpus: "0.5"
+    mem_limit: 256m        # Максимум 256 МБ для бота
+    mem_reservation: 128m  # Резервируем минимум 128 МБ
+    # Uncomment if running webhook mode and want to expose port
+    # ports:
+    #   - "8080:8080"
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  grafana_data:
+

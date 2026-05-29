@@ -1,0 +1,113 @@
+# Тексты инлайн- и (опционально) reply‑кнопок (RU).
+#
+# На следующем шаге сюда будут перенесены реальные подписи кнопок.
+
+start:
+  cta_add_to_team_chat: "➕ Добавить в чат"      # get_start_cta_keyboard / get_add_to_chat_keyboard
+  cta_add_to_team_chat_help: "➕ Добавить в чат" # get_actually_add_to_chat_keyboard / get_help_keyboard
+  cta_examples: "💡 Примеры"                              # "💡 Примеры"
+  cta_help: "❓ Помощь"                                   # "❓ Помощь"
+
+tasks:
+  filters_current: "⚪"               # "⚪"
+  filters_overdue: "🔴"               # "🔴"
+  filters_done: "🟢"                  # "🟢"
+  filters_urgent: "🟡"                # "🟡"
+  list_empty: "Нет активных задач"    # "Нет активных задач"
+  list_empty_done: "Нет завершённых задач"    # "Нет завершённых задач"
+  list_empty_overdue: "Нет просроченных задач"    # "Нет просроченных задач"
+  list_empty_urgent: "Нет срочных задач"    # "Нет срочных задач"
+  list_page_prev: "⬅️"               # "⬅️"
+  list_page_next: "➡️"               # "➡️"
+  list_page_indicator: "{page}/{total_pages}"  # "{page}/{total_pages}"
+  clarify_yes: "✅ Да"                # "✅ Да" (подтверждение уточнения)
+  clarify_no: "❌ Нет"               # "❌ Нет" (отказ / игнорировать уточнение)
+  clarify_cancel_prev_task: "🚫 Отменить создание прошлой задачи"  # "🚫 Отменить создание прошлой задачи"
+  task_close_yes: "✅ Да"            # "✅ Да" (подтверждение закрытия задачи)
+  task_close_back: "⬅️ Назад"       # "⬅️ Назад"
+  my_task_done: "✅ Сдать"           # "✅ Сдать"
+  my_task_ignored: "🚫 Отменить"     # "🚫 Отменить"
+  my_task_change: "✏️ Изменить"      # "✏️ Изменить"
+  my_task_back: "⬅️ Назад"          # "⬅️ Назад" (к списку поставленных задач)
+  others_task_back: "⬅️ Назад"      # "⬅️ Назад" (к списку чужих задач)
+  all_chats: "🌐 Все чаты"           # "🌐 Все чаты" (показать задачи из всех чатов)
+  back_to_chats: "◀️ К выбору чата"  # "◀️ К выбору чата" (возврат к выбору чата)
+  chat_select_empty: "У вас нет групп"  # "У вас нет групп" (при пустом списке чатов)
+
+self_task:
+  # Кнопки для задач, поставленных самому себе
+  done: "✅ Сдать"                   # "✅ Сдать" (сразу done)
+  cancel: "🚫 Отменить"              # "🚫 Отменить" (сразу ignored)
+  change: "✏️ Изменить"              # "✏️ Изменить" (сразу changing)
+  back: "⬅️ Назад"                  # "⬅️ Назад"
+
+examples:
+  add_to_team_chat: "➕ Добавить в командный чат"  # "➕ Добавить в командный чат" (под примерами)
+  i_have_question: "🤔 У меня есть вопрос"         # "🤔 У меня есть вопрос"
+
+admin:
+  panel_open: "👨‍💼 Admin Panel"    # кнопка открытия /admin‑панели (если появится)
+  metrics_placeholder_1: "📊 Метрика 1"  # "📊 Метрика 1"
+  metrics_placeholder_2: "📊 Метрика 2"  # "📊 Метрика 2"
+  metrics_placeholder_3: "📊 Метрика 3"  # "📊 Метрика 3"
+  metrics_placeholder_4: "📊 Метрика 4"  # "📊 Метрика 4"
+  metrics_placeholder_5: "📊 Метрика 5"  # "📊 Метрика 5"
+  broadcast_confirm_yes: "✅ Отправить"  # "✅ Отправить"
+  broadcast_confirm_no: "❌ Отмена"      # "❌ Отмена"
+  broadcast_send_now: "🚀 Отправить сейчас"  # "🚀 Отправить сейчас"
+  broadcast_schedule: "📅 Запланировать"      # "📅 Запланировать"
+  broadcast_cancel: "❌ Отмена"               # "❌ Отмена"
+
+maintenance:
+  enable: "🔴 Enable Maintenance"          # "🔴 Enable Maintenance"
+  disable: "🟢 Disable Maintenance"        # "🟢 Disable Maintenance"
+  quick_30m: "⚡ Quick Maintenance (30 min)"  # "⚡ Quick Maintenance (30 min)"
+  notify_users: "📢 Notify Users"          # "📢 Notify Users"
+  update_message: "📝 Update Message"      # "📝 Update Message"
+
+reply_main_menu:
+  # Если позже будут активированы reply‑клавиатуры из reply.py,
+  # их подписи можно вынести сюда.
+  contact_share: "📱 Share Contact"             # "📱 Share Contact"
+  back: "🔙 Back"                               # "🔙 Back"
+  location_share: "📍 Share Location"           # "📍 Share Location"
+  yes: "✅ Yes"                                 # "✅ Yes"
+  no: "❌ No"                                   # "❌ No"
+  cancel: "❌ Cancel"                           # "❌ Cancel"
+  page_prev: "◀️ Previous"                      # "◀️ Previous"
+  page_next: "Next ▶️"                          # "Next ▶️"
+  page_indicator: "📄 {current_page}/{total_pages}"  # "📄 {current_page}/{total_pages}"
+
+
+executor_flow:
+  submit: "✅ Сдать"
+  reschedule: "📅 Перенести дедлайн"
+  cancel: "🚫 Отменить"
+  back: "⬅️ Назад"
+  send_without_comment: "Отправить без комментария"
+
+
+author_response:
+  confirm: "✅ Принять"
+  rework: "✏️ Доработать"
+  accept: "✅ Принять"
+  reject: "❌ Отклонить"
+  suggest_deadline: "📅 Предложить дедлайн"
+  change_deadline: "📅 Изменить дедлайн"
+  change_executor: "👤 Сменить исполнителя"
+  cancel_confirm: "🚫 Отменить задачу"
+
+
+deadline_picker:
+  1h: "+1 час"
+  1d: "+1 день"
+  3d: "+3 дня"
+  1w: "+1 неделя"
+  custom: "✏️ Ввести своё"
+
+
+meetings:
+  item_accept: "✅ Принять"
+  item_reject: "❌ Отклонить"
+
+

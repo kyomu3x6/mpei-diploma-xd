@@ -1,0 +1,7 @@
+tasks total: 10,000,000
+spinning up 250 concurrent connections × 10 queries each = 2,500 total queries
+
+wall time:     5.58s
+throughput:    448 queries/sec
+queries done:  2,500
+latency ms:    p50=388.3  p95=878.5  p99=1073.7  p99.9=1326.7  max=1369.1  mean=421.2

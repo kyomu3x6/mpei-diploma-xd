@@ -1,0 +1,620 @@
+## Тексты пользовательских сообщений (RU).
+##
+## На этом шаге задаются только ключи (значения пустые),
+## чтобы далее было проще переносить реальные строки из хендлеров.
+
+commands:
+  start:
+    private_greeting_caption: |
+      Привет! Я <i>Taskana</i> — <b>AI ассистент по управлению командой</b>. 
+      Помогу тебе в установке процессов внутри команды, создании и отслеживании адресных задач и сборе статистики.
+
+      • Есть задача? <b>Напиши или расскажи в голосовом сообщении</b>, какую и кому задачу ты хочешь поставить. Я уточню все детали и зафиксирую ✍️
+      • Забыл у кого какая была задача? <b>Я напомню!</b> 🧠
+      • Нужно подготовиться к утреннему звонку? <b>Пишу ежедневные апдейты</b> ☀️
+      • Переживаешь, что кто-то забудет о дедлайне по задаче? Напомню за день до дедлайна в общем чате ⏰
+      • Интересно, как выглядит продуктивность команды в цифрах? Не переживай, <b>еженедельные отчеты будут готовы вовремя</b> 📊
+    private_greeting_fallback: |
+      Привет! Я <i>Taskana</i> — <b>AI ассистент по управлению командой</b>. 
+      Помогу тебе в установке процессов внутри команды, создании и отслеживании адресных задач и сборе статистики.
+
+      • Есть задача? <b>Напиши или расскажи в голосовом сообщении</b>, какую и кому задачу ты хочешь поставить. Я уточню все детали и зафиксирую ✍️
+      • Забыл у кого какая была задача? <b>Я напомню!</b> 🧠
+      • Нужно подготовиться к утреннему звонку? <b>Пишу ежедневные апдейты</b> ☀️
+      • Переживаешь, что кто-то забудет о дедлайне по задаче? Напомню за день до дедлайна в общем чате ⏰
+      • Интересно, как выглядит продуктивность команды в цифрах? Не переживай, <b>еженедельные отчеты будут готовы вовремя</b> 📊
+    registration_deeplink_welcome: "Привет! Рада, что ты со мной, тут я буду сообщать тебе задачи, а ты сможешь их ставить и закрывать вне зависимости от того, к какому чату они привязаны"  # handlers/commands.py
+
+  help:
+    group_help_text: |
+      Привет! 👋🏼
+
+      ✨*Команды:*
+      /help - поддержка
+      /registry - зарегистрироваться для получения личных сообщений
+      /tasks - посмотреть свои задачи
+      /mytasks - посмотреть поставленные задачи
+
+      🆘Если *возникли проблемы, напиши* мне на аккаунт @bott\_help, там *я помогу* решить вопросы и расскажу про новые идеи!
+
+      💡*Запустите меня по этой* [ссылке]({deep_link}) *— я смогу помочь вам в личных сообщениях*, если вы еще не запускали меня ранее.
+    private_help_text: |
+      ❓ <b>Помощь</b>
+
+      Привет! Напиши мне на аккаунт @bott_help, там я помогу решить твои вопросы и расскажу про новые идеи!
+
+  examples:
+    scenario_1_title: "💡 Нужно дать указание?"
+    scenario_1_body: |
+      <b>Напиши в чате или запиши голосовое сообщение</b>: <i>«Сделать лендинг до пятницы»</i> 🗣️📝
+
+      Я уточню подробности:
+      <i>«Окей, зафиксировал задачу: "Сделать лендинг". Подскажи, кто за это отвечает?</i> 👤
+      <i>Подтверждаем дедлайн — пятница 18:00?</i> ⏰
+      <i>Какой приоритет поставить: высокий, средний или низкий?</i> 📕📒📗»
+
+      <b>Пришли уточнения в ответ</b> ✍️
+    scenario_2_title: "💡 Нужно вспомнить, есть ли актуальные задачи?"
+    scenario_2_body: |
+      Напиши в чате или запиши голосовое сообщение: <i>«напомни список активных задач до пятницы»</i> 📋
+
+      <b>Я выведу список:</b>
+      <i>«Окей, ниже список активных задач и исполнителей с дедлайном четверг 21.10 к 18:00</i> ⏰
+      — @maria — запуск кнопки «Обратная связь» (19.10, 15:00) 📕
+      — @maria @ivan @alex — синк по запуску (20.10, 17:00) 📕»
+
+      Если <b>нужно уточнить список</b> — напиши в ответ 🔎
+    scenario_3_title: "💡 Не помнишь, <b>кто чем сегодня будет заниматься?</b>"
+    scenario_3_body: |
+      Бот сам пишет каждое утро и <b>напоминает исполнителям о сегодняшних задачах</b> ☀️📅
+
+      <i>«Доброе утро, команда!
+      Сегодня у нас 3 активные задачи:</i>
+      — @ivan — лендинг (дедлайн сегодня в 18:00, приоритет «высокий») ⏰📕
+      — @maria — дизайн (дедлайн завтра в 13:30, приоритет «средний») 📆📒
+      — @alex — ресерч (дедлайн в пятницу в 17:30, приоритет «низкий») 📆📗
+      Если что-то изменилось — пинганите меня, обновлю календарь 🔄»
+    scenario_4_title: "💡 Волнуешься, что исполнитель забудет о дедлайне?"
+    scenario_4_body: |
+      <b>За день до дедлайна — напомню в общий чат</b> ⏰📣
+
+      <i>«Коллеги, завтра финальный срок по задаче "запустить лендинг" (приоритет — «высокий»). @ivan, как прогресс? 👀»</i>
+    scenario_5_title: "💡 Интересно, <b>как твоя команда поработала на этой неделе?</b>"
+    scenario_5_body: |
+      Бот сам пишет в пятницу в 22:00 🕙
+
+      «Итоги недели 📈:
+      Всего закрыто задач: 12 ✅
+      Из них:
+      — Высокий приоритет: 9 📕
+      — Средний приоритет: 2 📒
+      — Низкий приоритет: 1 📗
+
+      Просрочено задач: 3 ⚠️
+      Из них:
+      — Высокий приоритет: 0 📕
+      — Средний приоритет: 1 📒
+      — Низкий приоритет: 2 📗
+
+      Самый активный: @ivan (закрыл 6 задач) 🏆 <i>Отличная динамика, команда!</i>»
+    scenario_6_title: "💡 Скрин ТЗ от заказчика или ТЗ в PDF/DOCX?"
+    scenario_6_body: |
+      Просто пришли мне картинку или документ — я вытащу формулировку и заведу задачу 📎
+
+      Поддерживаю:
+      • Фото с подписью (использую подпись)
+      • Фото без подписи (читаю текст с изображения через vision)
+      • PDF / DOCX / TXT — извлекаю текст и разбираю как обычное сообщение
+
+      Подходит, когда быстрее переслать вложение, чем перепечатывать всё текстом.
+
+
+onboarding:
+  group_bot_added_greeting: |
+    Всем привет! Я Ваш AI - task manager <i>Taskana</i>.
+    Рада познакомиться!👋🏼
+
+    Ставьте задачи прямо тут в чате - текстом, голосом или тегом. 
+    Я понимаю, контекст обсуждения и буду предлагать текст задачи сама 🎯
+    Например: «Тамара, сделай лендинг до пятницы»
+
+    А в личных сообщениях я еще удобнее, общайтесь со мной напрямую - ставьте задачи коллегам и закрывайте свои без лишнего спама в чатах 
+    👉🏼<b>Запустите меня, перейдя по <a href="{deep_link}">ссылке</a></b>👈🏼
+
+    <b>Полезные замечания</b>
+    • Если я не замечу задачу, просто поставьте ее через мой тег, так я ничего не упущу
+    • Если возникнут вопросы, на каждый из них вы найдете ответ, вызвав команду /help
+
+    С вас - одно любое сообщение в чате, чтобы я познакомилась с каждым участником, а с меня - порядок и закрытые дедлайны 💯
+    <i>Вперёд к новым высотам, команда! 🚀</i>
+  group_bot_added_ask_admin: "Можете пожалуйста выдать мне права администатора? 😏 Так я смогу понимать контекст ваших обсуждений"
+  group_registry_start: |
+    Запустите меня по [ссылке]({deep_link}), и я смогу помогать вам в личных сообщениях.
+  admin_rights_granted_on_add: |
+    О, большое спасибо за доверие! 🙏
+    Хотите узнать, что я умею делать? 🥰😏
+  admin_rights_granted_after_request: |
+    Отлично, получила права! 🎉
+    Интересно, что я умею делать? 🥰😏
+  reminder_stage0: "Эй, добавь меня в чат, это займет 10 секунд! 🚀"
+  reminder_stage1: "Понимаю, у тебя дела. Но я могу с ними помочь, просто добавь в чат ✅"
+  reminder_stage2: "Я все еще готова помогать. Запустим? 🤝"
+  reminder_monthly: "Если нужен порядок — я рядом 😌"
+
+
+tasks:
+  no_username_error: "У вас не установлен username в Telegram, поэтому невозможно показать назначенные вам задачи."
+  list_assignee_header: "Вот ваши задачи, {mention}:"
+  list_assignee_header_private: "Ваши задачи:"
+  list_assignee_header_chat: "Ваши задачи:"
+  list_assignee_header_all_chats: "🌐 Все ваши задачи:"
+  list_manager_header: "Задачи, поставленные {mention}:"
+  list_manager_header_private: "Поставленные вами задачи:"
+  list_manager_header_chat: "Поставленные вами задачи:"
+  list_manager_header_all_chats: "🌐 Все поставленные вами задачи:"
+  list_other_user_header: "Задачи пользователя {username}:"
+  list_filters_legend: "Фильтры: ⚪ — текущие, 🔴 — просроченные, 🟢 — завершённые,  🟡 — ближайший дедлайн"
+  status_done_waiting: "⏳ Ожидает подтверждения сдачи от автора"
+  status_deadline_waiting: "🔄 Ожидает решения по переносу дедлайна"
+  status_cancel_waiting: "⛔ Ожидает решения по отмене"
+  list_header_generic: "Вот ваши задачи:"
+  task_details_prefix: "Задача:"
+  task_details_group: "Группа: {group_name}"
+  group_label: "группа"
+  task_details_task: "Задача: {task}"
+  task_details_to: "Кому: {to_}"
+  task_details_from: "От: {from_}"
+  task_details_deadline: "Дедлайн: {date}"
+  task_details_priority: "Приоритет: {priority}"
+  task_confirm_close_title: "Хотите завершить задачу?"
+  task_view_completed_title: "📋 Завершённая задача"
+  task_closed_success: "✅ Задача <b>{task}</b> сдана!{delay_line}"
+  task_closed_delay_line: "Сдана с опозданием на {delay}."
+  task_ignored_success: "🚫 Задача <b>{task}</b> отменена!"
+  task_change_request: "✏️ Опишите изменения для задачи <b>{task}</b>"
+  
+  # Сообщения для задач, поставленных самому себе
+  self_task_title: "Задача себе:"
+  self_task_done_success: "✅ Задача <b>{task}</b> выполнена!{delay_line}"
+  self_task_cancelled_success: "🚫 Задача <b>{task}</b> отменена!"
+  chat_select_header: "💬 Выберите чат для просмотра задач:"
+  chat_select_empty: "У вас нет групп"
+  back_to_chats: "◀️ К выбору чата"
+  self_tasks_option: "📌 Себе"
+  task_cancelled_plain: "Задача отменена"
+  task_high_priority_closed_notify: "👏🏻Внимание, у нас герой! {user_mention} закрыл задачу \"{task_text}\"{status_suffix} с высоким приоритетом{group_part}💪🏻"
+  task_closed_notify: "✅ Отличная новость! {user_mention} успешно справился с задачей \"{task_text}\"{status_suffix}{group_part}"
+  task_closed_ontime_suffix: " (закрыто до дедлайна)"
+  task_closed_late_suffix: " (закрыто с опозданием на {delay})"
+  task_high_priority_done_by_author_notify: "👏🏻Отличная работа! {user_mention} принял задачу \"{task_text}\"{status_suffix} с высоким приоритетом{group_part}💪🏻"
+  task_done_by_author_notify: "✅ {user_mention} принял задачу \"{task_text}\"{status_suffix}{group_part}"
+  task_high_priority_cancelled_by_author_notify: "🚫 {user_mention} отменил задачу \"{task_text}\" с высоким приоритетом{group_part}"
+  task_cancelled_by_author_notify: "🚫 {user_mention} отменил задачу \"{task_text}\"{group_part}"
+  new_task_assigned_dm: |
+    🔔 Вам назначена новая задача:
+    Задача: {action}
+    Чат: {chat_name}
+  new_task_created_summary: |
+    ✅ Задача добавлена в БД
+    Задача: {action}
+    Кому: {assignee}{priority_line}{deadline_line}
+  new_task_clarified_summary: |
+    ✅ Задача добавлена в БД:
+    Задача: {action}
+    Кому: {assignee}{priority_line}{deadline_line}
+llm_router:
+  high_priority_assignee_dm: "{assignee_raw}, Вам назначена задача с высоким приоритетом. Задача: {action}"
+  new_task_assignee_dm: |
+    🔔 Вам назначена новая задача:
+    Задача: {action}
+    Чат: {chat_name}
+  clarify_fallback_question: "Надо уточнить: {fallback_question}"
+  change_confirm_prompt: |
+    Изменить задачу?
+    {action}
+    Исполнитель: {assignee}{priority_line}{deadline_line}
+  change_confirm_button: "✅ Подтвердить"
+  change_cancel_button: "❌ Отмена"
+  change_confirmed: "✅ Изменение подтверждено"
+  change_cancelled: "❌ Изменение отменено"
+  change_success_group_message: |
+    ✅Внес изменения! Задача обновлена.
+    Задача: {action}
+    Кому: {assignee}{priority_line}{deadline_line}
+  create_active_success_group_message: |
+    📋 Задача: {action}
+    Кому: {assignee}{priority_line}{deadline_line}
+  clarify_to_active_success_group_message: |
+    📋 Задача: {action}
+    Кому: {assignee}{priority_line}{deadline_line}
+  inline_confirm_prompt: "Подтверждаем задачу?"
+  inline_reaction_in_progress: "✅ Готово! Задача создана."
+  inline_reaction_confirmed: "✅ Готово! Задача создана."
+  inline_change_prompt: "✏️ Расскажите, что хотите изменить"
+  inline_delete_confirm: "🚫 Задача отменена"
+  inline_manual_button: "✍️ Ввести вручную"
+  inline_manual_input_prompt: "✍️ Введите описание задачи:"
+  inline_manual_input_confirmed: |
+    ✅ Задача сохранена!
+    Задача: {task}
+  inline_manual_input_timeout: "⏱ Время ожидания истекло"
+  private_no_groups_warning: "Чтобы я могла поставить задачу, сначала добавьте меня в чат"
+  private_route_success_group_message: "💬 Задача направлена в группу <b>{tg_group_name}</b>"
+  private_route_select_group_prompt: "Выберите чат для задачи:"
+  private_route_self_option: "📌 себе	"
+  private_route_success_self_message: "📌 Задача поставленна себе 📌"
+  thinking_task_creation: "Думаю над задачей…"
+  thinking_task_clarification: "Думаю над уточнением…"
+  thinking_task_changing: "Думаю над изменением…"
+  trash_message_apology: "Простите, что вмешалась — кажется, задачи здесь не было"
+  complete_task_prompt: "Завершить задачу?"
+  complete_task_confirm: "✅ Подтвердить"
+  complete_task_cancel: "❌ Отмена"
+  complete_task_confirmed: "✅ Задача завершена"
+  complete_task_cancelled: "❌ Отменено"
+  suggested_deadline_message: "Предлагаемый дедлайн: {deadline}. {reasoning}"
+  suggested_deadline_default_reason: "Срок по умолчанию."
+  suggested_deadline_accept: "✅ Принять"
+  suggested_deadline_decline: "❌ Отклонить"
+  suggested_deadline_accepted: "✅ Дедлайн принят"
+  suggested_deadline_declined: "Дедлайн отклонён"
+
+  # Workload defender
+  workload_suggest_new_deadline: "⚠️ {assignee} загружен.\n\nПредложение: «{task_name}» — дедлайн <b>{deadline}</b>.\n\n{reasoning}"
+  workload_suggest_new_assignee: "⚠️ {assignee} загружен.\n\nПредложение: «{task_name}» на <b>{new_assignee}</b> с дедлайном <b>{deadline}</b>.\n\n{reasoning}"
+  workload_accept_btn: "✅ Принять"
+  workload_decline_btn: "❌ Оставить как есть"
+  workload_accepted: "✅ Изменения приняты"
+  workload_declined: "Оставлено без изменений"
+  task_changed_assignee_dm: "📝 Задача обновлена:\n{action}\nЧат: {chat_name}"
+  workload_relieved_dm: "💚 Заметила, что ты перегружен — задача «{action}» больше не на тебе."
+  workload_new_assignee_dm: "🔔 Тебе назначена задача:\n{action}\nЧат: {chat_name}"
+
+jira_sync:
+  inbound_task_assignee_dm: |
+    🔔 Вам назначена задача из Jira:
+    Задача: {action}
+    Дедлайн: {deadline}
+    От: {from_}
+    Чат: {chat_name}
+
+reports:
+  daily_intro: "🌅 Ежедневный отчёт по активным задачам"
+  weekly_intro: "Итоги недели 📈"
+  no_data: "Пока нет данных для отчёта."
+  daily_no_active_tasks: "На сегодня активных задач нет."
+  weekly_closed_header: "✅ Закрытые задачи: {n}"
+  weekly_closed_none: "   Нет завершенных задач"
+  weekly_overdue_header: "⏰ Просроченные задачи: {n}"
+  weekly_overdue_none: "   Отлично, просрочек нет!"
+
+
+reminders:
+  maintenance_quick_message: "🔧 Quick maintenance in progress. We'll be back in 30 minutes!"
+  maintenance_quick_enabled: |
+    ⚡ <b>Quick Maintenance Enabled</b>
+
+    Duration: 30 minutes
+    Message: Quick maintenance in progress
+
+    The bot will automatically become available after 30 minutes.
+  deadline_day_before: "{assignee}, завтра дедлайн по твоей задаче \"{task}\"{priority_part}. Все по плану? Есть проблемы — обратись к {pm_text}"
+  deadline_hour_before: "{assignee}, через час дедлайн по твоей задаче \"{task}\"{priority_part}. Если нужна помощь — обратись к {pm_text}"
+  deadline_day_before_dm: "{assignee}, завтра дедлайн по твоей задаче \"{task}\"{priority_part} (группа: {group_name}). Все по плану? Есть проблемы — обратись к {pm_text}"
+  deadline_hour_before_dm: "{assignee}, через час дедлайн по твоей задаче \"{task}\"{priority_part} (группа: {group_name}). Если нужна помощь — обратись к {pm_text}"
+  
+  # Утренние напоминания о задачах на сегодня
+  morning_today_dm: |
+    ☀️ Доброе утро! Напоминаю о задачах на сегодня:
+    {task}
+    
+    Дедлайн: {deadline}{priority_part}
+    Группа: {group_name}
+  
+  # Еженедельные напоминания о больших задачах
+  weekly_big_task_dm: |
+    📅 На этой неделе истекает дедлайн большой задачи:
+    {task}
+    
+    Дедлайн: {deadline}{priority_part}
+    Группа: {group_name}
+  
+  # Напоминание через 24ч после просрочки
+  overdue_24h_dm: |
+    ⚠️ Задача просрочена ({overdue_time}):
+    "{task}"
+    
+    Что делаем?
+  
+  # Уведомление автору через 48ч после просрочки
+  overdue_48h_author_dm: |
+    Исполнитель {executor} просрочил задачу на {overdue_time}:
+    "{task}"
+    
+    Если задача важна, стоит это подсветить.
+
+
+admin:
+  panel_header: "👨‍💼 <b>Admin Panel</b>\n\nAvailable actions:"
+  stats_header: |
+    📊 <b>Bot Statistics</b>
+
+    👥 Total users: 0
+    📈 Active today: 0
+    💬 Messages today: 0
+    🚀 Bot uptime: 0 hours
+
+    📅 <b>Last 7 days:</b>
+    • New users: 0
+    • Total messages: 0
+    • Active users: 0
+  broadcast_intro: |
+    📢 <b>Broadcast Message</b>
+
+    Send me the message you want to broadcast to all users.
+    You can use MarkdownV2 formatting.
+
+    Send /cancel to cancel.
+  broadcast_preview_prefix: "📋 Предпросмотр:"
+  broadcast_started: "🚀 Рассылка запущена. По завершении пришлю отчёт."
+  broadcast_finished_report: |
+    ✅ Рассылка завершена.
+
+    Чатов всего: {total_chats}
+    Сообщение: ок={success_main}, ошибок={fail_main}
+  dmbroadcast_intro: |
+    📢 <b>DM Broadcast</b>
+
+    Пришлите текст сообщения для рассылки в личные чаты (MarkdownV2).
+
+    Отправьте /cancel для отмены.
+  dmbroadcast_started: "🚀 DM‑рассылка запущена. По завершении пришлю отчёт."
+  dmbroadcast_finished_report: |
+    ✅ DM‑рассылка завершена.
+
+    Получателей всего: {total_recipients}
+    Успешно: {success}, ошибок: {fail}
+  users_list_stub: |
+    👥 <b>User List</b>
+
+    Total users: 0
+
+    Use /user_info <user_id> to get detailed information about a user.
+  user_info_request_id: "❌ Please provide user ID:\n/user_info <user_id>"
+  user_info_details: |
+    👤 <b>User Information</b>
+
+    ID: <code>{user_id}</code>
+    Status: Active
+    Registration: Today
+    Messages: 0
+  user_id_invalid: "❌ Invalid user ID format"
+  ban_request_id: "❌ Please provide user ID:\n/ban <user_id> [reason]"
+  ban_success: "🚫 User {user_id} has been banned.\nReason: {reason}"
+  unban_request_id: "❌ Please provide user ID:\n/unban <user_id>"
+  unban_success: "✅ User {user_id} has been unbanned."
+  metric_in_development: "Метрика в разработке"
+  metric_execution_error: "Ошибка выполнения метрики"
+  broadcast_confirm_question: "Отправить это сообщение всем пользователям?"
+  
+  # Отложенные бродкасты
+  broadcast_schedule_time_prompt: |
+    📅 Введите время отправки в формате:
+    ГГГГ-ММ-ДД ЧЧ:ММ
+    
+    Пример (скопируйте и измените): 2025-01-15 10:00
+    
+    Часовой пояс: Москва (UTC+3)
+  broadcast_schedule_time_invalid: "❌ {error}\n\nПопробуйте ещё раз."
+  broadcast_schedule_time_past: "❌ Время должно быть в будущем. Попробуйте ещё раз."
+  broadcast_scheduled_success: |
+    ✅ Рассылка запланирована!
+    
+    📅 Время: {time} (МСК)
+    🆔 ID: {broadcast_id}
+    
+    Когда рассылка будет выполнена, вы получите уведомление.
+  scheduled_broadcast_finished_report: |
+    ✅ Запланированная рассылка #{broadcast_id} выполнена!
+    
+    Чатов всего: {total}
+    Успешно: {success}, ошибок: {fail}
+  scheduled_dmbroadcast_finished_report: |
+    ✅ Запланированная DM-рассылка #{broadcast_id} выполнена!
+    
+    Получателей всего: {total}
+    Успешно: {success}, ошибок: {fail}
+
+
+maintenance:
+  menu_header: "🔧 <b>Maintenance Mode Control</b>"
+  menu_status_line: "Status: {status_text}"
+  enable_prompt_message: |
+    📝 <b>Set Maintenance Message</b>
+
+    Enter the message users will see during maintenance:
+  duration_prompt: |
+    ⏱ <b>Set Maintenance Duration</b>
+
+    How long will the maintenance last?
+  enabled_summary: |
+    ✅ <b>Maintenance Mode Enabled</b>
+
+    Message: {message}
+    Duration: {duration_text}
+
+    Users will now see the maintenance message.
+  disabled_summary: |
+    ✅ <b>Maintenance Mode Disabled</b>
+
+    Bot is now available to all users.
+  quick_enabled_summary: |
+    ⚡ <b>Quick Maintenance Enabled</b>
+
+    Duration: 30 minutes
+    Message: Quick maintenance in progress
+
+    The bot will automatically become available after 30 minutes.
+  notify_placeholder: |
+    📢 Notification feature coming soon!
+    This would send a message to all active users.
+  update_message_prompt: |
+    📝 <b>Update Maintenance Message</b>
+
+    Enter the new message users will see:
+  status_not_active: "ℹ️ Maintenance mode is not active."
+  status_header: "🔧 <b>Maintenance Mode Status</b>"
+  status_config_block_header: "📌 <b>Config-based maintenance:</b>"
+  status_dynamic_block_header: "📌 <b>Dynamic maintenance:</b>"
+  status_time_remaining: "Time remaining: {h}h {m}m"
+  status_time_passed: "⚠️ Scheduled end time has passed"
+
+
+errors:
+  not_found_generic: "❌ Sorry, something went wrong. Please try again later."
+  telegram_api_error: "❌ A Telegram error occurred. Please try again."
+  unexpected_error_generic: "❌ An unexpected error occurred. The administrators have been notified."
+  unexpected_error_alert: "❌ An error occurred"
+  validation_parse_failed: "❌ Не удалось разобрать сообщение, попробуйте переформулировать."
+  clarification_process_failed: "❌ Не удалось обработать уточнение, попробуйте ещё раз."
+  clarification_save_failed: "❌ Ошибка сохранения уточнённой задачи, попробуйте позже."
+
+voice:
+  processing: "Обрабатываю голосовое сообщение…"
+  too_long: "Сообщение слишком длинное, укороти его, пожалуйста."
+  empty_after_clean: "Сообщение пустое, попробуйте ещё раз. Для записи голосового нужно тегнуть ещё и пользователя."
+
+
+help:
+  author_contact: "Привет! Напиши мне на аккаунт @bott_help, там я помогу решить твои вопросы и расскажу про новые идеи!"
+
+
+callbacks:
+  not_for_you: "Эта кнопка не для вас"
+  task_not_found: "Задача не найдена"
+  task_already_done: "Эта задача уже сдана!"
+  not_task_assignee: "Вы не являетесь исполнителем этой задачи"
+  not_task_owner: "Это не ваша задача"
+  no_username_cannot_show_tasks: "У вас не установлен username в Telegram, поэтому невозможно показать назначенные вам задачи."
+  invalid_data: "Некорректные данные"
+  invalid_task: "Некорректная задача"
+  no_user: "Нет пользователя"
+  no_active_clarification: "Нет активного уточнения"
+  no_text_for_new_task: "Нет текста для новой задачи"
+  cant_update_status: "Не удалось обновить статус"
+  queue_problem_generic: "Проблема с очередью, смотри логи ..."
+  queue_not_initialized: "Очередь не инициализирована"
+  clarification_none_pending: "Нет задачи, ожидающей уточнения"
+  clarification_no_text: "Нет текста для уточнения"
+  clarification_first_prev: "Сначала уточните предыдущую задачу"
+  clarification_to_new_message_ok: "Принято. Обрабатываю как новую задачу"
+  close_not_your_task: "Это не ваша задача! "
+  close_no_username: "У вас не установлен username, вы не можете закрыть задачу"
+  close_done_ok: "Готово!"
+  close_back_to_list_header: "Вот ваши задачи:"
+  unknown_callback_alert: "⚠️ This button is not implemented yet"
+  close_prompt_no_pending: "Нет задачи, ожидающей уточнения"
+  add_to_team_chat_guide: |
+    👥 <b>Как подключить меня к чату</b>
+
+    1) Нажми "<b>Добавить в командный чат</b>" → выбери нужный чат.
+    2) Дай права: видеть сообщения и отправлять сообщения.
+    3) Готово! Теперь можно создавать задачи прямо из переписки.
+
+
+example_fsm:
+  register_intro: "👋 Let's start the registration!\n\nWhat's your name?"
+  register_ask_name: "What's your name?"
+  name_too_short: "❌ Name is too short. Please enter at least 2 characters:"
+  name_too_long: "❌ Name is too long. Please enter up to 50 characters:"
+  ask_age: "How old are you? (Enter a number)"
+  age_too_young: "❌ You must be at least 13 years old to register."
+  age_invalid: "❌ Please enter a valid age."
+  age_too_big: "❌ Please enter a valid number for your age:"
+  registration_completed: "✅ <b>Registration completed!</b>\n\nWelcome, {name}! 🎉"
+  registration_features_hint: "You can now use all bot features."
+  registration_cancelled: "❌ Registration cancelled."
+  registration_start_over: "You can start over with /register"
+  any_state_cancelled: "❌ Process cancelled."
+
+
+registration_reminder:
+  base_text: "Привет! Напоминаю, что регистрация делается в один клик. Сделайте это сейчас, и сможете получать личные уведомления."
+  link_label: "ссылка"
+
+
+llm_consumer:
+  clarification_default_question: "Уточните, пожалуйста."
+
+
+executor_flow:
+  submit_comment_prompt: "💬 Добавьте комментарий к сдаче задачи \"{task}\" или отправьте без комментария"
+  reschedule_deadline_prompt: "📅 Выберите, на сколько перенести дедлайн для задачи \"{task}\""
+  reschedule_comment_prompt: "💬 Добавьте комментарий к запросу переноса дедлайна для задачи \"{task}\" на {deadline} или отправьте без комментария"
+  cancel_comment_prompt: "💬 Добавьте комментарий к запросу отмены задачи \"{task}\" или отправьте без комментария"
+  request_sent: "✅ Запрос отправлен автору задачи"
+  task_not_active: "⚠️ Задача больше не активна"
+  author_submit_notification: "🔔 Исполнитель {executor} сдал задачу:\n\nЗадача: {task}"
+  author_submit_notification_with_comment: "🔔 Исполнитель {executor} сдал задачу:\n\nЗадача: {task}\nКомментарий: {comment}"
+  author_submit_notification_partial: "🔔 Исполнитель {executor} сдал задачу ({completed}/{total}):\n\nЗадача: {task}"
+  author_submit_notification_partial_with_comment: "🔔 Исполнитель {executor} сдал задачу ({completed}/{total}):\n\nЗадача: {task}\nКомментарий: {comment}"
+  author_submit_notification_complete: "✅ Все исполнители ({total}/{total}) сдали задачу:\n\nЗадача: {task}"
+  author_confirmed_partial: "✅ Вы приняли сдачу ({completed}/{total})"
+  author_assignee_removed: "👤 {assignee} удалён из задачи, осталось {remaining} исполнитель(ей)"
+  author_reschedule_notification: "🔔 Исполнитель {executor} просит перенести дедлайн:\n\nЗадача: {task}\nНовый дедлайн: {deadline}"
+  author_reschedule_notification_with_comment: "🔔 Исполнитель {executor} просит перенести дедлайн:\n\nЗадача: {task}\nНовый дедлайн: {deadline}\nКомментарий: {comment}"
+  author_cancel_notification: "🔔 Исполнитель {executor} просит отменить задачу:\n\nЗадача: {task}"
+  author_cancel_notification_with_comment: "🔔 Исполнитель {executor} просит отменить задачу:\n\nЗадача: {task}\nКомментарий: {comment}"
+  executor_task_accepted: "✅ {author} принял вашу задачу:\n\n📋 {task}"
+  executor_task_rework: "✏️ {author} просит доработать задачу:\n\n📋 {task}\n\n💬 Изменения: {changes}"
+  executor_task_rework_with_changes: "✏️ Автор просит доработать задачу:\n\n📋 Исходная задача: {task}\n\n📝 Изменения: {changes}"
+  executor_deadline_accepted: "✅ {author} принял новый дедлайн для задачи:\n\n📋 {task}"
+  executor_deadline_rejected: "❌ {author} отклонил запрос на перенос дедлайна для задачи:\n\n📋 {task}"
+  executor_deadline_suggested: "📅 {author} обновил дедлайн для задачи:\n\n📋 {task}\nНовый дедлайн: {deadline} ({offset})"
+  executor_task_cancelled: "🚫 {author} отменил задачу:\n\n📋 {task}"
+  executor_reassigned: "👤 {author} переназначил задачу другому исполнителю:\n\n📋 {task}"
+  task_already_processed: "Эта задача уже обработана"
+  task_status_changed: "⚠️ Статус задачи изменился, действие недоступно"
+  author_confirmed: "✅ Вы приняли задачу"
+  author_rework_prompt: "💬 Введите изменения по задаче \"{task}\""
+  author_rework_changes_sent: "✅ Изменения отправлены исполнителю"
+  author_accepted_deadline: "✅ Вы приняли новый дедлайн"
+  author_rejected_deadline: "❌ Вы отклонили перенос дедлайна"
+  author_suggest_deadline_prompt: "📅 Выберите альтернативный дедлайн для задачи \"{task}\""
+  author_suggested_deadline: "📅 Вы предложили новый дедлайн: {deadline} ({offset})"
+  author_change_deadline_prompt: "📅 Выберите новый дедлайн для задачи \"{task}\""
+  author_changed_deadline: "📅 Вы изменили дедлайн на: {deadline} ({offset})"
+  author_change_executor_prompt: "👤 Выберите нового исполнителя для задачи \"{task}\""
+  author_changed_executor: "👤 Вы переназначили задачу на {executor}"
+  author_cancelled_task: "🚫 Вы отменили задачу"
+  no_executors: "⚠️ Нет доступных исполнителей в этом чате"
+  new_executor_notification: "📋 Вам назначена новая задача:\n\nЗадача: {task}\nДедлайн: {deadline}"
+  custom_deadline_prompt: "✏️ Введите новый дедлайн\n\nМожете указать:\n• Смещение: \"через 2 дня\", \"+5 часов\"\n• Конкретную дату: \"25 декабря\", \"31.12\"\n• Дату и время: \"завтра в 14:00\", \"25.12 18:00\""
+  custom_deadline_error: "❌ {error}\n\nПопробуйте ещё раз или нажмите \"Назад\" для возврата к выбору дедлайна"
+  custom_deadline_back: "⬅️ Назад"
+
+daily_engagement:
+  # Fallback для утреннего сообщения (если LLM не сработал)
+  overdue_alert_fallback: |
+    {assignee}, у тебя есть просроченная задача: «{task}» (дедлайн был {deadline}).
+    
+    Что будем делать? Можно отменить, перенести дедлайн или уточнить у {author}.
+    
+  # Вечернее поздравление лидера
+  leaderboard_winner: |
+    🏆 Чемпион дня — {winner}!
+    Закрыл(а) {count} {tasks_word} сегодня. Так держать!
+    
+  # Когда утренний и вечерний герой — один человек, И просроченная задача была среди закрытых
+  leaderboard_winner_redeemed: |
+    🏆 Камбэк дня — {winner}!
+    Утром была просрочка, а к вечеру уже {count} {tasks_word} закрыто. Вот это разворот!
+
+meetings:
+  link_received: "Приняла ссылку на встречу. Готовлю отчёт."
+  link_received_error: "Приняла ссылку, но не смогла запустить обработку встречи. Проверьте настройки интеграции."
+  failed_message: "Не смогла обработать встречу: {reason}"
+  files_summary_caption: "Краткое содержание встречи"
+  files_transcript_caption: "Транскрипт встречи"
+  items_extracted: "Я успешно извлекла {n} задач из встречи!"
+  action_item_message: "Задача из встречи (#{rank}):\n\n{text}"

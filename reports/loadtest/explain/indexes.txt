@@ -1,0 +1,62 @@
+                                                                                 Table "public.tasks"
+                Column                |           Type           | Collation | Nullable |                Default                 | Storage  | Compression | Stats target | Description 
+--------------------------------------+--------------------------+-----------+----------+----------------------------------------+----------+-------------+--------------+-------------
+ task_id                              | integer                  |           | not null | nextval('tasks_task_id_seq'::regclass) | plain    |             |              | 
+ user                                 | bigint                   |           | not null |                                        | plain    |             |              | 
+ chat_id                              | bigint                   |           |          |                                        | plain    |             |              | 
+ task                                 | text                     |           |          |                                        | extended |             |              | 
+ from                                 | character varying(128)   |           | not null |                                        | extended |             |              | 
+ to                                   | character varying(128)   |           |          |                                        | extended |             |              | 
+ to_user_id                           | bigint                   |           |          |                                        | plain    |             |              | 
+ assignees                            | jsonb                    |           |          |                                        | extended |             |              | 
+ completed_assignees                  | jsonb                    |           |          |                                        | extended |             |              | 
+ status                               | character varying(32)    |           | not null |                                        | extended |             |              | 
+ priority                             | character varying(32)    |           |          |                                        | extended |             |              | 
+ expiration                           | timestamp with time zone |           |          |                                        | plain    |             |              | 
+ reminded_minus1d_at                  | timestamp with time zone |           |          |                                        | plain    |             |              | 
+ reminded_minus1h_at                  | timestamp with time zone |           |          |                                        | plain    |             |              | 
+ reminded_morning_at                  | timestamp with time zone |           |          |                                        | plain    |             |              | 
+ reminded_weekly_at                   | timestamp with time zone |           |          |                                        | plain    |             |              | 
+ reminded_overdue_24h_at              | timestamp with time zone |           |          |                                        | plain    |             |              | 
+ reminded_overdue_48h_at              | timestamp with time zone |           |          |                                        | plain    |             |              | 
+ trace                                | json                     |           |          |                                        | extended |             |              | 
+ trigger_and_answer                   | json                     |           |          |                                        | extended |             |              | 
+ created_at                           | timestamp with time zone |           |          | now()                                  | plain    |             |              | 
+ updated_at                           | timestamp with time zone |           |          |                                        | plain    |             |              | 
+ executor_comment                     | text                     |           |          |                                        | extended |             |              | 
+ requested_deadline                   | timestamp with time zone |           |          |                                        | plain    |             |              | 
+ flow_initiator_user_id               | bigint                   |           |          |                                        | plain    |             |              | 
+ author_notification_group_chat_id    | bigint                   |           |          |                                        | plain    |             |              | 
+ author_notification_group_message_id | integer                  |           |          |                                        | plain    |             |              | 
+ author_notification_dm_message_id    | integer                  |           |          |                                        | plain    |             |              | 
+ completion_offer_chat_id             | bigint                   |           |          |                                        | plain    |             |              | 
+ completion_offer_message_id          | integer                  |           |          |                                        | plain    |             |              | 
+Indexes:
+    "tasks_pkey" PRIMARY KEY, btree (task_id)
+    "idx_tasks_assignees" gin (assignees)
+    "idx_tasks_chat_id" btree (chat_id)
+    "idx_tasks_completed_assignees" gin (completed_assignees)
+    "idx_tasks_priority" btree (priority)
+    "idx_tasks_reminded_m1d" btree (reminded_minus1d_at)
+    "idx_tasks_reminded_m1h" btree (reminded_minus1h_at)
+    "idx_tasks_reminded_morning" btree (reminded_morning_at)
+    "idx_tasks_reminded_overdue_24h" btree (reminded_overdue_24h_at)
+    "idx_tasks_reminded_overdue_48h" btree (reminded_overdue_48h_at)
+    "idx_tasks_reminded_weekly" btree (reminded_weekly_at)
+    "idx_tasks_status_created" btree (status, created_at)
+    "idx_tasks_updated_at" btree (updated_at)
+    "idx_tasks_user" btree ("user")
+    "idx_tasks_waiting_statuses" btree (status) WHERE status::text = ANY (ARRAY['done_waiting'::character varying, 'deadline_waiting'::character varying, 'cancel_waiting'::character varying, 'completion_waiting'::character varying]::text[])
+    "ix_tasks_chat_id" btree (chat_id)
+    "ix_tasks_chat_status_exp" btree (chat_id, status, expiration)
+    "ix_tasks_priority" btree (priority)
+    "ix_tasks_reminded_minus1d_at" btree (reminded_minus1d_at)
+    "ix_tasks_reminded_minus1h_at" btree (reminded_minus1h_at)
+    "ix_tasks_reminded_morning_at" btree (reminded_morning_at)
+    "ix_tasks_reminded_overdue_24h_at" btree (reminded_overdue_24h_at)
+    "ix_tasks_reminded_overdue_48h_at" btree (reminded_overdue_48h_at)
+    "ix_tasks_reminded_weekly_at" btree (reminded_weekly_at)
+    "ix_tasks_to_user_id" btree (to_user_id)
+    "ix_tasks_user" btree ("user")
+Access method: heap
+
